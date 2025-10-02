@@ -1,36 +1,155 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShopStick - E-commerce Product Catalog
 
-## Getting Started
+A modern, high-performance e-commerce product catalog built with Next.js 15, TypeScript, and Feature-Sliced Design (FSD) architecture.
 
-First, run the development server:
+## 🚀 Features
 
+### Product Catalog
+- **Dynamic Product Listing** - Browse products with real-time updates
+- **Advanced Search** - Search products by name with instant results
+- **Smart Filtering** - Filter by category, price range, and sort options
+- **Product Details** - Comprehensive product pages with image galleries
+- **Responsive Design** - Mobile-first design with adaptive layouts
+
+### UI/UX
+- **Skeleton Loading States** - Smooth loading experience during data fetching
+- **Category Navigation** - Sidebar navigation with category filtering
+- **Mobile-Optimized** - Floating action button for category menu on mobile
+- **Image Galleries** - Multi-image product views with thumbnail navigation
+- **Rating System** - Star ratings and customer reviews
+
+### Performance
+- **Server Components** - Leverage React Server Components for optimal performance
+- **Suspense Boundaries** - Granular loading states with React Suspense
+- **Image Optimization** - Next.js Image component for optimized image delivery
+- **Turbopack** - Fast development and build times with Turbopack
+
+## 🛠 Tech Stack
+
+### Core
+- **Next.js 15.5.3** - React framework with App Router
+- **React 19.1.0** - Latest React with Server Components
+- **TypeScript 5** - Type-safe development
+- **Tailwind CSS 4** - Utility-first CSS framework
+
+### UI Components
+- **Radix UI** - Accessible component primitives
+  - Dialog, Select, Slider, Checkbox, Label, Scroll Area
+- **Lucide React** - Beautiful icon library
+- **shadcn/ui** - Re-usable component system
+
+### State & Data
+- **Axios** - HTTP client for API requests
+- **DummyJSON API** - Mock e-commerce data
+
+## 📁 Project Structure (FSD Architecture - well almost, the widgets are not lean here)
+
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── page.tsx           # Home page with product listing
+│   ├── layout.tsx         # Root layout
+│   └── products/
+│       └── [id]/          # Dynamic product detail pages
+├── entities/              # Business entities
+│   ├── product/
+│   │   ├── api/          # Product API calls
+│   │   ├── model/        # Product types and models
+│   │   └── index.ts
+│   ├── category/
+│   │   ├── api/          # Category API calls
+│   │   ├── model/        # Category types
+│   │   └── index.ts
+│   └── cart/             # Cart entity (future)
+├── features/              # User interactions
+│   ├── filter-products/   # Product filtering feature
+│   └── select-category/   # Category selection feature
+├── widgets/               # Composite UI blocks
+│   ├── ProductList.tsx    # Product grid with filters
+│   ├── ProductCard.tsx    # Individual product card
+│   ├── ProductDetail.tsx  # Product detail view
+│   ├── Sidebar.tsx        # Category sidebar
+│   ├── CategoryList.tsx   # Category navigation
+│   └── Header.tsx         # App header
+└── shared/                # Shared resources
+    ├── api/              # API client and endpoints
+    ├── lib/              # Utility functions
+    └── ui/               # Shared UI components (Button, Card, Input, etc.)
+```
+
+### FSD Layer Responsibilities
+
+1. **app/** - Page routing and layouts (Next.js App Router)
+2. **entities/** - Business logic and data models
+3. **features/** - User interactions and features
+4. **widgets/** - Composite UI blocks combining entities and features
+5. **shared/** - Reusable utilities, components, and configurations
+
+## 🚦 Getting Started
+
+### Prerequisites
+- Node.js 20+
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/yourusername/iona-next.git
+cd iona-next
+```
+
+2. Install dependencies:
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+3. Run the development server:
 ```bash
 npm run dev
 # or
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📜 Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run dev      # Start development server with Turbopack
+npm run build    # Build for production with Turbopack
+npm run start    # Start production server
+npm run lint     # Run ESLint
+```
 
-## Learn More
+## 🎨 Key Components
 
-To learn more about Next.js, take a look at the following resources:
+### Product Filtering
+- **Search** - Real-time product search with debouncing
+- **Category Filter** - Filter by product categories
+- **Price Range** - Min/max price filtering
+- **Sort Options** - Sort by name, price, or rating
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Responsive Design
+- **Mobile Menu** - Floating action button for category navigation
+- **Adaptive Layouts** - 2-column mobile, 3-column tablet, 5-column desktop
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Loading States
+- **Skeleton Screens** - Loading placeholders for better UX
+- **Suspense Boundaries** - Granular loading with React Suspense
 
-## Deploy on Vercel
+## 🔌 API Integration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Uses [DummyJSON](https://dummyjson.com/) for mock e-commerce data:
+- `GET /products` - List all products
+- `GET /products/search?q={query}` - Search products
+- `GET /products/category/{category}` - Get products by category
+- `GET /products/{id}` - Get product details
+- `GET /products/categories` - List all categories
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
